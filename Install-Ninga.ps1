@@ -1,4 +1,4 @@
-# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-12) installer for PC1.
+# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-13) installer for PC1.
 # Plain PowerShell with SHA-256 verified zip download (no Base64 blobs, no hidden windows).
 #
 # Standard install (paste in PowerShell on PC1):
@@ -27,7 +27,7 @@
 
   Write-Host ""
   Write-Host "================================================================" -ForegroundColor Cyan
-  Write-Host "  Ninja Full Autonomy Pack (Stages 1-12) - PC1 Clean Setup" -ForegroundColor Cyan
+  Write-Host "  Ninja Full Autonomy Pack (Stages 1-13) - PC1 Clean Setup" -ForegroundColor Cyan
   Write-Host "================================================================" -ForegroundColor Cyan
   Write-Host "Target: $primary"
 
@@ -35,9 +35,9 @@
   New-Item -ItemType Directory -Force -Path $work | Out-Null
   try {
     $zip = Join-Path $work "ninga-autonomy.zip"
-    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=A15794538526"
-    $expectedSha256 = "A15794538526DA5540E122E6B2A5A444D9442AEBAFDFF04BA6A7A85692B89C30"
-    $releaseVersion = "12.a1579453"
+    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=EA4D0C4D5C0E"
+    $expectedSha256 = "EA4D0C4D5C0E7E09C5F194D3A384F594CA865E2B36BC6A8023762C6DCD98CE2B"
+    $releaseVersion = "13.ea4d0c4d"
     Write-Host "Downloading verified Ninja Autonomy bundle..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
     $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToUpperInvariant()
