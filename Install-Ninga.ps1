@@ -1,4 +1,4 @@
-# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-13) installer for PC1.
+# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-14) installer for PC1.
 # Plain PowerShell with SHA-256 verified zip download (no Base64 blobs, no hidden windows).
 #
 # Standard install (paste in PowerShell on PC1):
@@ -27,7 +27,7 @@
 
   Write-Host ""
   Write-Host "================================================================" -ForegroundColor Cyan
-  Write-Host "  Ninja Full Autonomy Pack (Stages 1-13) - PC1 Clean Setup" -ForegroundColor Cyan
+  Write-Host "  Ninja Full Autonomy Pack (Stages 1-14) - PC1 Clean Setup" -ForegroundColor Cyan
   Write-Host "================================================================" -ForegroundColor Cyan
   Write-Host "Target: $primary"
 
@@ -35,9 +35,9 @@
   New-Item -ItemType Directory -Force -Path $work | Out-Null
   try {
     $zip = Join-Path $work "ninga-autonomy.zip"
-    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=EA4D0C4D5C0E"
-    $expectedSha256 = "EA4D0C4D5C0E7E09C5F194D3A384F594CA865E2B36BC6A8023762C6DCD98CE2B"
-    $releaseVersion = "13.ea4d0c4d"
+    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=728108328973"
+    $expectedSha256 = "72810832897349DAB7B5ED9FDA241CD5FF119100551BE5DE32E0E98070D12F8E"
+    $releaseVersion = "14.72810832"
     Write-Host "Downloading verified Ninja Autonomy bundle..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
     $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToUpperInvariant()
@@ -190,7 +190,7 @@
 
     Write-Host ""
     if ($healthCode -eq 200 -and $ningaCode -eq 200) {
-      Write-Host "NINJA FULL AUTONOMY (STAGES 1-11) IS LIVE (/health 200, /ninga 200)!" -ForegroundColor Green
+      Write-Host "NINJA FULL AUTONOMY (STAGES 1-14) IS LIVE (/health 200, /ninga 200)!" -ForegroundColor Green
       Write-Host "Future updates will now auto-apply on PC1 with SHA-256 + 60s Canary auto-rollback." -ForegroundColor Green
       Write-Host "On your iPhone:" -ForegroundColor Cyan
       Write-Host "  1. Swipe Ninga closed, reopen it from your Home Screen icon, and sign in."

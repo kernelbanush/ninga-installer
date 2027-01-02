@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "stage": 13,
-  "version": "13.ea4d0c4d",
-  "sha256": "EA4D0C4D5C0E7E09C5F194D3A384F594CA865E2B36BC6A8023762C6DCD98CE2B",
-  "zipUrl": "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=EA4D0C4D5C0E",
-  "zipBytes": 293865,
-  "fileCount": 46,
-  "builtAt": "2027-01-02T09:45:48.437Z"
+  "stage": 14,
+  "version": "14.72810832",
+  "sha256": "72810832897349DAB7B5ED9FDA241CD5FF119100551BE5DE32E0E98070D12F8E",
+  "zipUrl": "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=728108328973",
+  "zipBytes": 330834,
+  "fileCount": 49,
+  "builtAt": "2027-01-02T14:35:54.705Z"
 }
