@@ -1,14 +1,14 @@
-# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-9) installer for PC1.
+# Install-Ninga.ps1 - clean one-paste Ninja Full Autonomy Pack (Stages 1-11) installer for PC1.
 # Plain PowerShell with SHA-256 verified zip download (no Base64 blobs, no hidden windows).
 #
 # Standard install (paste in PowerShell on PC1):
-#   irm https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/Install-Ninga.ps1 | iex
+#   iwr "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/Install-Ninga.ps1" -OutFile "$HOME\Desktop\Install-Ninga.ps1"; Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force; Unblock-File "$HOME\Desktop\Install-Ninga.ps1"; & "$HOME\Desktop\Install-Ninga.ps1"
 #
 # Optional: move Ollama model cache to a fast plugged-in SSD (example D:\ollama-models):
-#   $env:NINGA_MODELS_DIR = "D:\ollama-models"; irm https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/Install-Ninga.ps1 | iex
+#   $env:NINGA_MODELS_DIR = "D:\ollama-models"; & "$HOME\Desktop\Install-Ninga.ps1"
 #
 # Optional: revert everything back to original PC1 backup:
-#   $env:NINGA_REVERT = "1"; irm https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/Install-Ninga.ps1 | iex
+#   $env:NINGA_REVERT = "1"; & "$HOME\Desktop\Install-Ninga.ps1"
 & {
   $ErrorActionPreference = "Stop"
 
@@ -27,7 +27,7 @@
 
   Write-Host ""
   Write-Host "================================================================" -ForegroundColor Cyan
-  Write-Host "  Ninja Full Autonomy Pack (Stages 1-9) - PC1 Clean Setup" -ForegroundColor Cyan
+  Write-Host "  Ninja Full Autonomy Pack (Stages 1-11) - PC1 Clean Setup" -ForegroundColor Cyan
   Write-Host "================================================================" -ForegroundColor Cyan
   Write-Host "Target: $primary"
 
@@ -35,8 +35,9 @@
   New-Item -ItemType Directory -Force -Path $work | Out-Null
   try {
     $zip = Join-Path $work "ninga-autonomy.zip"
-    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=7038ED68ED78"
-    $expectedSha256 = "7038ED68ED78D802BF4B625FF9D03BB7747E62686593FF587DE5242A20EBA55E"
+    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=49261DB5F75D"
+    $expectedSha256 = "49261DB5F75D3A957100CF929988F63FE875095D03C87C57CD1662F1843F4361"
+    $releaseVersion = "11.49261db5"
     Write-Host "Downloading verified Ninja Autonomy bundle..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
     $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToUpperInvariant()
@@ -81,6 +82,14 @@
       return
     }
 
+    # Stamp installed bundle SHA-256 so Stage 11 Auto-Updater knows current baseline
+    try {
+      $stateDir = Join-Path $primary "state"
+      New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
+      $bundleStamp = @{ version = $releaseVersion; sha256 = $expectedSha256; updatedAt = (Get-Date).ToUniversalTime().ToString("o") } | ConvertTo-Json
+      Set-Content -LiteralPath (Join-Path $stateDir "installed-bundle.json") -Value $bundleStamp -Encoding UTF8
+    } catch {}
+
     # Reload User environment variables into this session so restarted Ollama & Command Center inherit them now
     $managedKeys = @("OLLAMA_FLASH_ATTENTION","OLLAMA_KV_CACHE_TYPE","OLLAMA_NUM_PARALLEL","OLLAMA_MAX_LOADED_MODELS","OLLAMA_KEEP_ALIVE","OLLAMA_CONTEXT_LENGTH","OLLAMA_MODELS","CC_HOST_PROFILE","CC_INFERENCE_SLOTS","CC_MAX_WORKERS","CC_RTX_NUM_CTX","CC_RTX_KEEP_ALIVE","CC_RTX_THINK","CC_GOAL_MAX_RETRIES","CC_GOAL_MAX_MINUTES","CC_GOAL_MAX_TOKENS")
     foreach ($k in $managedKeys) {
@@ -124,7 +133,7 @@
       }
       $curModels = [Environment]::GetEnvironmentVariable("OLLAMA_MODELS", "User")
       if ($suggestedDir -ne "" -and (-not $curModels)) {
-        Write-Host ("  Tip: Move Ollama models to fast SSD -> `$env:NINGA_MODELS_DIR=`"" + $suggestedDir + "`"; irm https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/Install-Ninga.ps1 | iex") -ForegroundColor Yellow
+        Write-Host ("  Tip: Move Ollama models to fast SSD -> `$env:NINGA_MODELS_DIR=`"" + $suggestedDir + "`"; & `"$HOME\Desktop\Install-Ninga.ps1`"") -ForegroundColor Yellow
       }
     } catch {}
 
@@ -181,15 +190,16 @@
 
     Write-Host ""
     if ($healthCode -eq 200 -and $ningaCode -eq 200) {
-      Write-Host "NINJA FULL AUTONOMY IS LIVE (/health 200, /ninga 200)!" -ForegroundColor Green
+      Write-Host "NINJA FULL AUTONOMY (STAGES 1-11) IS LIVE (/health 200, /ninga 200)!" -ForegroundColor Green
+      Write-Host "Future updates will now auto-apply on PC1 with SHA-256 + 60s Canary auto-rollback." -ForegroundColor Green
       Write-Host "On your iPhone:" -ForegroundColor Cyan
       Write-Host "  1. Swipe Ninga closed, reopen it from your Home Screen icon, and sign in."
-      Write-Host "  2. Open Controls -> tap Enable Push + Test Alert (for Red-Zone & Morning Brief lock-screen alerts)."
-      Write-Host "  3. Open Controls -> check SSD / RAM & Ollama Cache for live drives and 1-tap VRAM unload."
+      Write-Host "  2. Open Controls -> verify Auto-Updater is ON and tap Enable Push + Test Alert."
+      Write-Host "  3. Open Autonomy -> use Roblox Game Factory (Hermes + RTX SDXL + Rojo + Surface)."
       Write-Host "  4. Open Autonomy -> tap Enable Nightly Autopilot, submit goals, tap Steps & Files."
       Write-Host ""
       Write-Host "Optional - unblock Hyper-V Debian VM lab-release gate:" -ForegroundColor Yellow
-      Write-Host ("  powershell -ExecutionPolicy Bypass -File `"" + (Join-Path $primary "scripts\Unblock-LabRelease.ps1") + "`"")
+      Write-Host ("  powershell -ExecutionPolicy RemoteSigned -File `"" + (Join-Path $primary "scripts\Unblock-LabRelease.ps1") + "`"")
     } else {
       Write-Host ("Files installed, but localhost:18890 returned /health=" + $healthCode + " /ninga=" + $ningaCode + ".") -ForegroundColor Yellow
       Write-Host "Wait 20 seconds and check MAGGOT RTX Controller task or open /ninga again." -ForegroundColor Yellow

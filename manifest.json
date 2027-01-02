@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stage": 11,
+  "version": "11.49261db5",
+  "sha256": "49261DB5F75D3A957100CF929988F63FE875095D03C87C57CD1662F1843F4361",
+  "zipUrl": "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=49261DB5F75D",
+  "zipBytes": 272385,
+  "fileCount": 41,
+  "builtAt": "2027-01-02T09:28:43.952Z"
+}
