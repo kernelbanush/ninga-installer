@@ -35,8 +35,8 @@
   New-Item -ItemType Directory -Force -Path $work | Out-Null
   try {
     $zip = Join-Path $work "ninga-autonomy.zip"
-    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=70AF9CCB5513"
-    $expectedSha256 = "70AF9CCB5513AF238C7762F414910A2F1C7C830099E40949C12E65B94BC5C01D"
+    $zipUrl = "https://raw.githubusercontent.com/kernelbanush/ninga-installer/main/ninga-autonomy.zip?sha=7038ED68ED78"
+    $expectedSha256 = "7038ED68ED78D802BF4B625FF9D03BB7747E62686593FF587DE5242A20EBA55E"
     Write-Host "Downloading verified Ninja Autonomy bundle..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
     $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToUpperInvariant()
